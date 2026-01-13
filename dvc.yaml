@@ -1,0 +1,39 @@
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - src/preprocess.py
+    - data/raw.csv
+    params:
+    - hidden_units
+    - dropout_rate
+    outs:
+    - data/clean.csv
+    - models/scaler.pkl
+
+  train:
+    cmd: python src/train.py
+    deps:
+    - src/train.py
+    - data/clean.csv
+    params:
+    - hidden_units
+    - dropout_rate
+    - learning_rate
+    - batch_size
+    - epochs
+    metrics:
+    - metrics.json
+    outs:
+    - models/model_ann
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - src/evaluate.py
+    - data/clean.csv
+    - models/model_ann
+    metrics:
+    - metrics.json
+    plots:
+    - results/confusion_matrix.png
